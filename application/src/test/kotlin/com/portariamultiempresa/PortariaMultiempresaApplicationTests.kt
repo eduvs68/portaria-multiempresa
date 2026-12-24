@@ -9,8 +9,9 @@ import kotlin.test.Test
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class PortariaMultiempresaApplicationTests(@Autowired private val mockMvc: MockMvc) {
-
+class PortariaMultiempresaApplicationTests(
+    @Autowired private val mockMvc: MockMvc,
+) {
     @Test
     fun `a aplicacao sobe e responde que esta no ar`() {
         mockMvc.get("/actuator/health").andExpect {

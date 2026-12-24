@@ -1,12 +1,32 @@
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
 plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.spring) apply false
     alias(libs.plugins.spring.boot) apply false
+    alias(libs.plugins.ktlint) apply false
 }
 
-val javaVersion = libs.versions.java.get().toInt()
+val javaVersion =
+    libs.versions.java
+        .get()
+        .toInt()
+val ktlintPlugin =
+    libs.plugins.ktlint
+        .get()
+        .pluginId
+val ktlintVersion =
+    libs.versions.ktlint.cli
+        .get()
+
+allprojects {
+    apply(plugin = ktlintPlugin)
+
+    extensions.configure<KtlintExtension> {
+        version.set(ktlintVersion)
+    }
+}
 
 subprojects {
     group = "com.portariamultiempresa"
