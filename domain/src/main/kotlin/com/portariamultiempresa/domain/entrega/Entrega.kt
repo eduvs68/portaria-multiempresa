@@ -25,11 +25,14 @@ data class Carga(
 /**
  * O ciclo do pedido de um cliente, da preparação da carga até a volta do veículo.
  * Se falhar, pode sair de novo em outra rota.
+ * O endereço é uma cópia: se o cliente mudar depois, a entrega continua mostrando para onde foi.
  */
 data class Entrega(
     val id: UUID,
     val empresaId: UUID,
+    val filialId: UUID,
     val destinatarioId: UUID,
+    val endereco: Endereco,
     val carga: Carga,
     val valor: BigDecimal,
     val tipo: TipoEntrega = TipoEntrega.ENTREGA,

@@ -1,3 +1,13 @@
 spring:
   application:
     name: portaria-multiempresa
+  # Sem endereço de banco, o Spring cria um H2 em memória ao subir e apaga ao parar.
+  # datasource:
+  #   url: jdbc:postgresql://localhost:5432/portaria
+  #   username: ${BANCO_USUARIO}
+  #   password: ${BANCO_SENHA}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Quem cria as tabelas é o Flyway. O Hibernate só confere se as entidades batem com elas.
+      ddl-auto: validate

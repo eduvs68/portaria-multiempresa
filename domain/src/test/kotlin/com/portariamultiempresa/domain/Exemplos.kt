@@ -3,6 +3,7 @@ package com.portariamultiempresa.domain
 import com.portariamultiempresa.domain.comum.Documento
 import com.portariamultiempresa.domain.comum.Placa
 import com.portariamultiempresa.domain.entrega.Carga
+import com.portariamultiempresa.domain.entrega.Endereco
 import com.portariamultiempresa.domain.entrega.Entrega
 import com.portariamultiempresa.domain.frota.CategoriaVeiculo
 import com.portariamultiempresa.domain.frota.Veiculo
@@ -39,7 +40,9 @@ fun entrega() =
     Entrega(
         id = UUID.randomUUID(),
         empresaId = EMPRESA,
+        filialId = FILIAL,
         destinatarioId = UUID.randomUUID(),
+        endereco = Endereco("Rua A", "10", "Centro", "São Paulo", "SP", "01000000"),
         carga = Carga("Caixas"),
         valor = BigDecimal("100.00"),
         notaFiscal = "123",
